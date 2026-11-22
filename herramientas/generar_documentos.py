@@ -25,7 +25,9 @@ GRIS = RGBColor(0x55, 0x55, 0x55)
 
 EQUIPO = ["Joel Armando Ibarra Rubalcava", "Jorge Humberto Martínez Delgado"]
 REPO_GDD = "https://github.com/joeljorex/hora-dorada"
-FECHA = "21 de noviembre de 2026"
+REPO_BETA = "https://github.com/joeljorex/hora-dorada-godot"
+RELEASE = REPO_BETA + "/releases/tag/v0.9.0-beta"
+FECHA = "22 de noviembre de 2026"
 
 with open(os.path.join(RAIZ, "pruebas", "resultados.json"), encoding="utf-8") as f:
     PRUEBAS = json.load(f)
@@ -212,6 +214,8 @@ def seccion_caso(d):
         ["Regla principal", "La sombra de Gno cambia de dirección y de largo según la hora: larga al amanecer y al atardecer, corta al mediodía."],
         ["Objetivo de cada nivel", "Abrir todas las flores con la sombra y llegar al reloj de sol antes de que se acabe la arena o caiga la noche."],
         ["GDD y versión web", REPO_GDD],
+        ["Repositorio de la beta (Godot)", REPO_BETA],
+        ["Ejecutable (Release)", RELEASE],
     ], [4, 12.5])
     p(d, "La versión beta pasa el juego del navegador (JavaScript) a un **motor gráfico real, Godot 4.7**, con sprites "
          "pixel art reales (paquete Ninja Adventure, licencia CC0), física, luces y sombras del motor, y agrega lo que "
@@ -569,15 +573,17 @@ def seccion_avance(d, numero="6"):
 def seccion_pr(d, numero="7"):
     d.add_heading("%s. Revisión de avance del equipo (PR)" % numero, level=1)
     p(d, "El trabajo se organiza en **tarjetas** (issues) y **ramas**. Cada integrante sube su rama, abre un **Pull "
-         "Request (PR)** y el otro lo **revisa** (comenta y aprueba) antes de unirlo a `main`. La tabla queda lista para "
-         "pegar los enlaces.")
+         "Request (PR)** y el otro lo **revisa** (comenta y aprueba) antes de unirlo a `main`. Los 5 PR quedaron unidos a `main` el 22 de noviembre de "
+         "2026; las 10 tarjetas están cerradas, cada una con el PR que la resolvió.")
     tabla(d, ["Integrante", "Tarjetas", "Rama", "PR (enlace)", "Revisa"], [
-        [EQUIPO[0], "Núcleo del sol y la sombra; mundo 3D; Gno; nivel jugable", "feature/nucleo-sol-sombra", "____________", EQUIPO[1].split()[0]],
-        [EQUIPO[1], "Enemigos y comportamientos (destello, serpiente, lagartija)", "feature/enemigos", "____________", EQUIPO[0].split()[0]],
-        [EQUIPO[1], "HUD, menú, tema visual y modo DEMO", "feature/interfaz-demo", "____________", EQUIPO[0].split()[0]],
-        [EQUIPO[0], "Mercado del reloj y transacciones; guardado", "feature/mercado", "____________", EQUIPO[1].split()[0]],
-        [", ".join(n.split()[0] for n in EQUIPO), "Pruebas automáticas, ejecutable y documentación", "feature/pruebas-beta", "____________", "Ambos"],
+        [EQUIPO[0], "Núcleo del sol y la sombra; mundo 3D; Gno; nivel jugable", "feature/nucleo-sol-sombra", "#11", EQUIPO[1].split()[0]],
+        [EQUIPO[1], "Enemigos y comportamientos (destello, serpiente, lagartija)", "feature/enemigos", "#14", EQUIPO[0].split()[0]],
+        [EQUIPO[1], "HUD, menú, tema visual y modo DEMO", "feature/interfaz-demo", "#15", EQUIPO[0].split()[0]],
+        [EQUIPO[0], "Mercado del reloj y transacciones; guardado", "feature/mercado", "#12", EQUIPO[1].split()[0]],
+        [", ".join(n.split()[0] for n in EQUIPO), "Pruebas automáticas, ejecutable y documentación", "feature/pruebas-beta", "#13", "Ambos"],
     ], [3.3, 5, 3.4, 2.6, 2.2], tam=9)
+    p(d, "Enlaces de los PR:", negrita=True)
+    viñetas(d, [REPO_BETA + "/pull/%d" % n for n in (11, 14, 15, 12, 13)])
     p(d, "En cada revisión se comenta: si compila, si las pruebas pasan, si el código sigue el estilo del proyecto y "
          "qué se probó en el juego.", italica=True, color=GRIS)
 
@@ -594,7 +600,7 @@ def seccion_video(d, numero="8"):
         "1:40 · Perder por arena: se pierde una oportunidad. Ganar: desglose de puntos y estrellas.",
         "2:10 · Mercado del reloj: comprar y ver el historial (transacciones).",
         "2:30 · Pruebas automáticas (88 pasan) y cierre.",
-    ], "List Number")
+    ], "List Bullet")
 
 
 def seccion_creditos(d, numero="9"):
