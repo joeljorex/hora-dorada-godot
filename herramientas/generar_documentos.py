@@ -591,6 +591,19 @@ def seccion_pr(d, numero="7"):
 def seccion_video(d, numero="8"):
     d.add_heading("%s. Video o participación en clase" % numero, level=1)
     p(d, "Enlace del video: ________________________________   Fecha de participación en clase: ______________")
+    ruta_marcas = os.path.join(DOCS, "video_marcas.json")
+    if os.path.exists(ruta_marcas):
+        with open(ruta_marcas, encoding="utf-8") as f:
+            video = json.load(f)
+        fin = int(video["fin"])
+        p(d, "El video se grabó con el juego real: el modo Movie Maker de Godot escribe cada cuadro mientras "
+             "`herramientas/grabador_video.gd` sigue el guion (juega los niveles con teclas simuladas, como un jugador) y "
+             "pone los subtítulos. Archivo: `HoraDorada_Beta_video.mp4` (%d:%02d min, 1280 × 720, 30 cuadros por "
+             "segundo, con la música y los efectos del juego). Se vuelve a grabar con "
+             "`python herramientas/armar_video.py`." % (fin // 60, fin % 60))
+        p(d, "Contenido del video:", negrita=True)
+        viñetas(d, ["%d:%02d · %s" % (int(s) // 60, int(s) % 60, t) for s, t in video["marcas"]], "List Bullet")
+        return
     p(d, "Guion sugerido (2 a 3 minutos):", negrita=True)
     viñetas(d, [
         "0:00 · Presentación del equipo y del caso práctico (Hora Dorada, GDD).",

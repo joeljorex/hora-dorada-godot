@@ -54,6 +54,18 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path . -- --pruebas
 Corre **88 pruebas** (unitarias y de integración con el juego real) y deja el resultado en
 [`pruebas/resultados.md`](pruebas/resultados.md). Las capturas se regeneran con `-- --capturas` (con ventana).
 
+## 🎬 Video de la beta
+
+```
+python herramientas/armar_video.py
+```
+
+Graba el video del portafolio con el juego real (modo Movie Maker de Godot, `-- --video`): presentación, menú, DEMO,
+nivel 1, victoria, enemigos y colisiones, oportunidades, Mercado del reloj, pruebas y créditos, con subtítulos.
+Deja `build/video/HoraDorada_Beta_video.mp4` (~2 min, 1280 × 720) y los minutos de cada parte en
+`docs/video_marcas.json`. Necesita ffmpeg. Los documentos se regeneran con `python herramientas/generar_documentos.py`
+y luego `herramientas/actualizar_indices.ps1` (índice y PDF con Word).
+
 ## 📂 Estructura
 
 ```

@@ -5,3 +5,5 @@
 build/
 # Resultados temporales
 docs/capturas/rendimiento.json
+# Archivos de bloqueo de Word
+~$*

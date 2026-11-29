@@ -1,0 +1,115 @@
+{
+	"fin": 122.0,
+	"marcas": [
+		[
+			0.5,
+			"Presentación del equipo y del caso práctico"
+		],
+		[
+			7.5,
+			"Menú principal"
+		],
+		[
+			12.0333333333333,
+			"Modo DEMO (animatronic)"
+		],
+		[
+			28.4,
+			"Nivel 1: acciones, eventos y puntaje"
+		],
+		[
+			50.2333333333333,
+			"Victoria: puntaje y estrellas"
+		],
+		[
+			57.2333333333333,
+			"Nivel 6: comportamientos y colisiones"
+		],
+		[
+			77.8666666666667,
+			"Oportunidades (vidas)"
+		],
+		[
+			93.8,
+			"Mercado del reloj: transacciones"
+		],
+		[
+			110.0,
+			"Pruebas automáticas y cierre"
+		]
+	],
+	"subtitulos": [
+		[
+			0.5,
+			""
+		],
+		[
+			7.5,
+			"Menú principal. Si nadie toca nada en 25 segundos, empieza la DEMO."
+		],
+		[
+			12.4666666666667,
+			"Modo DEMO: el piloto automático calcula dónde pararse para que su sombra abra cada flor, y llega con A*."
+		],
+		[
+			24.9,
+			"La DEMO termina sola y regresa al menú. En el video se aceleró al doble."
+		],
+		[
+			28.8333333333333,
+			"Nivel 1. Al empezar, el narrador da la pista del nivel."
+		],
+		[
+			33.4666666666667,
+			"Acción: Q y E mueven el sol y gastan arena al triple. La sombra de Gno cambia de rumbo y de largo."
+		],
+		[
+			38.4333333333333,
+			"Evento y puntaje: cada flor que toca la sombra se abre y suma puntos. Con todas abiertas, se activa el reloj de sol."
+		],
+		[
+			50.2333333333333,
+			"Victoria: desglose del puntaje por flores, corazones, arena, tiempo y reto, con estrellas y monedas de sol."
+		],
+		[
+			57.6666666666667,
+			"Nivel 6. La serpiente deambula, te persigue con A* y huye de la sombra. La lagartija vigila y embiste."
+		],
+		[
+			65.2,
+			"Colisión: si un enemigo choca con Gno, pierde un corazón y parpadea un momento."
+		],
+		[
+			68.7666666666667,
+			"Acción: Z y X giran la cámara noventa grados. El sol sigue a la cámara y la sombra cambia de rumbo."
+		],
+		[
+			74.8333333333333,
+			"En pausa, el juego se detiene y se puede volver al menú."
+		],
+		[
+			78.3,
+			"La arena del reloj es el tiempo. Si llega a cero se pierde el nivel y cuesta una oportunidad."
+		],
+		[
+			87.2666666666667,
+			"Al perder la última oportunidad termina la partida y se muestra el puntaje final."
+		],
+		[
+			94.4333333333333,
+			"Transacciones: el Mercado del reloj valida el saldo, descuenta, entrega y registra cada compra con folio."
+		],
+		[
+			104.466666666667,
+			"Si no alcanza el saldo, la compra se rechaza y no se toca nada. El historial guarda cada movimiento."
+		],
+		[
+			110.0,
+			""
+		],
+		[
+			116.0,
+			""
+		]
+	]
+}

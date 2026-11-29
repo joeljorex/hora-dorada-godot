@@ -43,12 +43,16 @@ var ultimo_error := ""
 func _ready() -> void:
 	configurar_controles()
 	var args := OS.get_cmdline_user_args()
-	# Herramientas del equipo: pruebas automáticas y capturas de pantalla (no afectan la partida real)
-	if "--pruebas" in args or "--capturas" in args:
+	# Herramientas del equipo: pruebas automáticas, capturas y video (no afectan la partida real)
+	if "--pruebas" in args or "--capturas" in args or "--video" in args:
 		ruta = "user://partida_pruebas.json"
 		if FileAccess.file_exists(ruta):
 			DirAccess.remove_absolute(ruta)
-		var herramienta := "res://pruebas/pruebas.gd" if "--pruebas" in args else "res://herramientas/capturador.gd"
+		var herramienta := "res://herramientas/capturador.gd"
+		if "--pruebas" in args:
+			herramienta = "res://pruebas/pruebas.gd"
+		elif "--video" in args:
+			herramienta = "res://herramientas/grabador_video.gd"
 		var nodo: Node = load(herramienta).new()
 		get_tree().root.add_child.call_deferred(nodo)
 	cargar()
