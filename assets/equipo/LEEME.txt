@@ -1,0 +1,23 @@
+FOTOS DEL EQUIPO (para la pantalla de Créditos)
+================================================
+
+Aquí van las fotos de cada integrante que aparecen en el menú → Créditos.
+
+Ahora mismo hay dos imágenes de relleno con las iniciales:
+  - joel.png   (Joel Armando Ibarra Rubalcava)
+  - jorge.png  (Jorge Humberto Martínez Delgado)
+
+Para poner su foto real, reemplacen esos archivos con sus fotos
+RESPETANDO EL MISMO NOMBRE (joel.png y jorge.png). Recomendado:
+  - Cuadradas (misma anchura y alto), p. ej. 256 x 256 o 512 x 512 px.
+  - Formato PNG o JPG (si usan JPG, renómbrenlo a .png no sirve; mejor
+    exporten/guarden como PNG).
+
+Después de reemplazarlas hay que volver a exportar el juego para que
+las fotos queden dentro del .exe y de la versión Web:
+  1) Abran el proyecto en Godot una vez (para que las importe), o corran:
+     herramientas\exportar_todo.bat
+  2) Listo: las fotos nuevas aparecen en Créditos.
+
+Las fotos también se usan en la portada del portafolio y en los créditos
+del video del equipo.

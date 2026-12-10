@@ -29,7 +29,7 @@ func _ready() -> void:
 
 	# 0:00 · Presentación
 	_marca("Presentación del equipo y del caso práctico")
-	await _cartel("HORA DORADA", "Videojuego en versión beta 0.9 · Godot 4.7\n\nCaso práctico del portafolio de evidencias\n\n"
+	await _cartel("HORA DORADA", "Videojuego en versión final 1.0.0 · Godot 4.7\n\nCaso práctico del portafolio de evidencias\n\n"
 		+ "Joel Armando Ibarra Rubalcava\nJorge Humberto Martínez Delgado", 6.5)
 
 	# Menú principal
@@ -141,10 +141,11 @@ func _ready() -> void:
 
 	# Pruebas y cierre
 	_marca("Pruebas automáticas y cierre")
-	await _cartel("PRUEBAS DE LA BETA", "88 pruebas automáticas (unitarias e integración): las 88 pasan\n"
-		+ "Godot --headless --path . -- --pruebas\n\nEjecutable: HoraDorada_Beta.exe (Windows, 64 bits)\n"
+	await _cartel("PRUEBAS", "88 pruebas automáticas (unitarias e integración): las 88 pasan\n"
+		+ "Godot --headless --path . -- --pruebas\n\nEjecutable: HoraDorada.exe (Windows) · versión Web en el navegador\n"
 		+ "Manual de usuario y reporte de pruebas en docs/", DURACION_CARTEL)
-	await _cartel("CRÉDITOS", "Motor: Godot Engine 4.7.2 (MIT)\nArte, música y efectos: Ninja Adventure, de Pixel-boy y AAA (CC0)\n"
+	await _cartel("CRÉDITOS", "Equipo (UTH · IDGS 8-2):\nJoel Armando Ibarra Rubalcava · Jorge Humberto Martínez Delgado\n\n"
+		+ "Motor: Godot Engine 4.7.2 (MIT)\nArte, música y efectos: Ninja Adventure, de Pixel-boy y AAA (CC0)\n"
 		+ "Sol y fondos: OpenGameArt (CC0) · Voces del juego: Piper\n\ngithub.com/joeljorex/hora-dorada-godot", DURACION_CARTEL)
 
 	_guardar_marcas()

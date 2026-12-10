@@ -2,7 +2,7 @@ extends Node
 ## Estado global de Hora Dorada: partida en curso (intentos y puntaje), billetera de monedas de sol,
 ## inventario, disfraces, récords, transacciones de la tienda y guardado en disco.
 
-const VERSION := "0.9.0-beta"
+const VERSION := "1.0.0"
 const RUTA_PARTIDA := "user://partida.json"
 const INTENTOS_INICIALES := 3
 const MAX_CONSUMIBLE := 3

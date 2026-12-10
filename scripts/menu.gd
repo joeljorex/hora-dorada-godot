@@ -85,7 +85,7 @@ func _armar_menu() -> void:
 	var sub := Tema.etiqueta("Mueve el sol. Mueve tu sombra.", 27)
 	Hud.anclar(sub, Control.PRESET_TOP_LEFT, 76, 140, 900, 180)
 	add_child(sub)
-	var version := Tema.etiqueta("Versión beta %s · Godot 4.7 · UTH IDGS 8-2" % Juego.VERSION, 18, Color(1, 0.92, 0.8, 0.9))
+	var version := Tema.etiqueta("Versión %s · Godot 4.7 · UTH IDGS 8-2" % Juego.VERSION, 18, Color(1, 0.92, 0.8, 0.9))
 	Hud.anclar(version, Control.PRESET_BOTTOM_LEFT, 20, -36, 900, -10)
 	add_child(version)
 	var p := PanelContainer.new()
@@ -183,16 +183,27 @@ Esc / P: pausa                  R: reiniciar    F11: pantalla completa
 	v.add_child(Tema.boton("Cerrar", _cerrar_panel))
 
 
+const EQUIPO := [
+	{"foto": "res://assets/equipo/joel.png", "nombre": "Joel Armando Ibarra Rubalcava", "rol": "Líder de proyecto · Programación"},
+	{"foto": "res://assets/equipo/jorge.png", "nombre": "Jorge Humberto Martínez Delgado", "rol": "Arte · Pruebas · Documentación"},
+]
+
+
 func _creditos() -> void:
 	var v := _abrir_panel("Créditos")
+	v.add_child(Tema.etiqueta("Equipo · UTH · IDGS 8-2", 22, Tema.DORADO))
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 28)
+	fila.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(fila)
+	for m in EQUIPO:
+		fila.add_child(_tarjeta_integrante(m))
+	v.add_child(HSeparator.new())
 	var texto := RichTextLabel.new()
 	texto.bbcode_enabled = true
 	texto.fit_content = true
-	texto.custom_minimum_size = Vector2(760, 0)
-	texto.text = """[color=#ffd36b]Equipo (UTH, IDGS 8-2)[/color]
-Joel Armando Ibarra Rubalcava · Jorge Humberto Martínez Delgado
-
-[color=#ffd36b]Motor[/color]  Godot Engine 4.7 (licencia MIT)
+	texto.custom_minimum_size = Vector2(620, 0)
+	texto.text = """[color=#ffd36b]Motor[/color]  Godot Engine 4.7 (licencia MIT)
 
 [color=#ffd36b]Arte, música y efectos[/color]
 Ninja Adventure Asset Pack, de Pixel-boy y AAA (CC0)
@@ -202,6 +213,33 @@ Voces del narrador y de Gno: generadas con Piper
 La lista completa está en assets/CREDITOS.md"""
 	v.add_child(texto)
 	v.add_child(Tema.boton("Cerrar", _cerrar_panel))
+
+
+## Tarjeta de un integrante: foto enmarcada + nombre + rol.
+func _tarjeta_integrante(m: Dictionary) -> Control:
+	var card := VBoxContainer.new()
+	card.alignment = BoxContainer.ALIGNMENT_CENTER
+	card.add_theme_constant_override("separation", 6)
+	var marco := PanelContainer.new()
+	var tr := TextureRect.new()
+	tr.custom_minimum_size = Vector2(150, 150)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	if ResourceLoader.exists(m["foto"]):
+		tr.texture = load(m["foto"])
+	marco.add_child(tr)
+	card.add_child(marco)
+	var n := Tema.etiqueta(m["nombre"], 18, Tema.DORADO)
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	n.custom_minimum_size = Vector2(240, 0)
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card.add_child(n)
+	var r := Tema.etiqueta(m["rol"], 15)
+	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	r.custom_minimum_size = Vector2(240, 0)
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card.add_child(r)
+	return card
 
 
 func _mensaje(titulo: String, texto: String) -> void:

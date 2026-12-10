@@ -1,13 +1,13 @@
-; Hora Dorada - versión beta en Godot 4.7
+; Hora Dorada - versión final 1.0.0 en Godot 4.7
 ; Proyecto del equipo (UTH, IDGS 8-2). Ver README.md.
 
 config_version=5
 
 [application]
 
-config/name="Hora Dorada (Beta)"
-config/description="Rompecabezas 3D: mueve el sol, mueve tu sombra. Versión beta en Godot 4.7."
-config/version="0.9.0-beta"
+config/name="Hora Dorada"
+config/description="Rompecabezas 3D: mueve el sol, mueve tu sombra. Versión final 1.0.0 en Godot 4.7."
+config/version="1.0.0"
 run/main_scene="res://escenas/menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.png"

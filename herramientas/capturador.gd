@@ -14,6 +14,16 @@ func _ready() -> void:
 	await _esperar(3.0)
 	await _foto("01_menu_principal")
 
+	# Créditos del equipo (foto + nombre + rol).
+	var menu := get_tree().current_scene
+	if menu != null and menu.has_method("_creditos"):
+		menu._creditos()
+		await _esperar(1.2)
+		await _foto("12_creditos_equipo")
+		if menu.has_method("_cerrar_panel"):
+			menu._cerrar_panel()
+		await _esperar(0.4)
+
 	Juego.borrar_datos()
 	Juego.nueva_partida()
 	Juego.depositar(150, "Monedas de sol del nivel 1")
